@@ -42,20 +42,50 @@ npm:@wc57242263/pi-roam-conversation-toolkit
 
 确实需要切换并已确认新来源可用时，移除旧来源记录，再添加新来源。不要删除 Pi 数据库或清除浏览器站点数据。安装后检查设置、书签和背景；如果失败，重新添加原来的来源。不同浏览器和域名不共享这些本地数据。
 
-## 可选：命令行
+## 官方命令行
 
-仅在终端已能运行 `pi-roam` 时使用。CLI 也会请求运行中的 Pi 安装，不能绕过服务端对 npm 的要求。
+`pi-roam plugin install` 支持 **Git 和 npm**。先启动目标 Pi，确认终端能执行 `pi-roam --version`。下面是三种可选写法，**只执行其中一条**。终端显示预览后，确认来源、插件名和权限，再输入 `y`。
+
+**Git 完整地址**
 
 ```sh
-# Git 安装
-pi-roam plugin install git:github.com/jerrywu001/pi-roam-plugins@main
-
-# 查看已安装来源并检查更新
-pi-roam plugin sources
-pi-roam plugin check-updates
+pi-roam plugin install git:https://github.com/jerrywu001/pi-roam-plugins@main
 ```
 
-如需更新一个来源，用 `pi-roam plugin update` 加上 `sources` 列出的来源标识。只安装 npm 版且服务端支持 npm 时，可用 `pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit` 代替 Git 安装。
+**Git 简写**（和完整地址是同一个来源）
+
+```sh
+pi-roam plugin install git:github.com/jerrywu001/pi-roam-plugins@main
+```
+
+**npm 单插件**（要求运行 Pi 的服务端能调用 npm）
+
+```sh
+pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit
+```
+
+安装后运行 `pi-roam plugin sources` 查看来源，`pi-roam plugin list` 查看插件状态。需要检查更新时用 `pi-roam plugin check-updates`。更新一个来源时使用 `pi-roam plugin update` 加上 `sources` 列出的来源标识。
+
+### 安装实测
+
+| 环境 | Git | npm |
+| --- | --- | --- |
+| Pi Roam 1.11.0，Node 26.15.1 配套 npm 11.21.3 | 完整地址和简写均已加载 | 0.1.0 已加载 |
+| Pi Roam 1.10.0，Node 26.15.1 配套 npm | 未测 | 0.1.0 安装成功 |
+| Pi Roam 1.10.0，桌面版自带的 Node 未附 npm | 简写安装成功 | 查找阶段提示 `npm isn't available to this Pi` |
+
+在 macOS 的独立临时实例中测试，使用 `--dir` 隔离数据。1.11.0 的三次安装均确认了来源状态 `ready`、插件状态 `loaded`。两种 Git 写法都指向本仓库 `main` 的同一提交 `c250c77`，分支后续会变化。
+
+### 终端找不到 pi-roam
+
+桌面应用和终端命令是两件事。没有 CLI 时可以直接在软件里安装。若已按下文克隆本仓库并完成 `npm ci`，可在仓库根目录用本地 CLI，不必全局安装：
+
+```sh
+# macOS / Linux，在已启用 Node.js ≥26.15.1 的终端中
+./node_modules/.bin/pi-roam --version
+```
+
+将上面安装命令开头的 `pi-roam` 替换为 `./node_modules/.bin/pi-roam` 即可。CLI 仍会请求目标 Pi 执行安装，换一个 CLI 并不会让正在运行的桌面服务获得 npm。不要把命令行的 `pi-roam plugin install` 前缀粘进软件的「来源」框。
 
 ## 本地开发目录
 

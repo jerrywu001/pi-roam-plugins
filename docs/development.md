@@ -9,7 +9,10 @@
 ```sh
 npm run check
 npm test
+npm run pack:plugin -- conversation-nav
 ```
+
+只检查会话工具箱时使用 `npm run check --workspace @wc57242263/pi-roam-conversation-toolkit` 和 `npm test --workspace @wc57242263/pi-roam-conversation-toolkit`。
 
 检查包含清单身份与版本、宿主依赖规则、TypeScript、Biome 和 `pi-roam plugin check`。命名中的 dash 可能触发 Pi 关于 agent tool 下划线显示的提示，这不是改动已发布身份的理由。
 
