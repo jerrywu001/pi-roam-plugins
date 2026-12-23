@@ -1,0 +1,465 @@
+/* Only conversation surfaces inherit transparency; never change document-wide theme tokens. */
+.backgroundActive:root :global([data-coding-session]),
+.backgroundActive:root :global([data-transcript-session]) {
+	--semantic-color-background-surface: color-mix(
+		in srgb,
+		var(--cn-wallpaper-surface) var(--cn-wallpaper-panel-opacity, 22%),
+		transparent
+	);
+	--semantic-color-background-fill-secondary: color-mix(
+		in srgb,
+		var(--cn-wallpaper-fill) var(--cn-wallpaper-panel-opacity, 22%),
+		transparent
+	);
+	--semantic-color-background-fill-secondary-hover: color-mix(
+		in srgb,
+		var(--cn-wallpaper-fill-hover) var(--cn-wallpaper-panel-opacity, 22%),
+		transparent
+	);
+	--semantic-color-background-fill-secondary-active: color-mix(
+		in srgb,
+		var(--cn-wallpaper-fill-active) var(--cn-wallpaper-panel-opacity, 22%),
+		transparent
+	);
+}
+/* Also protect inline overlays that happen to be rendered inside a conversation. */
+.backgroundActive:root
+:global(
+	:is([role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], [role="tooltip"], dialog, [popover])
+) {
+	--semantic-color-background-canvas: var(--cn-wallpaper-canvas);
+	--semantic-color-background-surface: var(--cn-wallpaper-surface);
+	--semantic-color-background-fill-secondary: var(--cn-wallpaper-fill);
+	--semantic-color-background-fill-secondary-hover: var(--cn-wallpaper-fill-hover);
+	--semantic-color-background-fill-secondary-active: var(--cn-wallpaper-fill-active);
+}
+.backgroundActive :global(body) {
+	isolation: isolate;
+}
+.backgroundActive :global([data-frame]) {
+	background: transparent;
+}
+
+/* Desktop shell tint is independent from cards/composer; avoid stacking opaque tab fills. */
+.backgroundActive:root :global([data-frame]) :global([data-coding-sidebar]),
+.backgroundActive:root :global([data-frame] > header),
+.backgroundActive:root :global([data-coding-strip]),
+.backgroundActive:root :global([data-pane-tabs]) {
+	background: color-mix(in srgb, var(--cn-wallpaper-canvas) var(--cn-wallpaper-chrome-opacity, 22%), transparent);
+	-webkit-backdrop-filter: var(--cn-wallpaper-glass-filter, none);
+	backdrop-filter: var(--cn-wallpaper-glass-filter, none);
+}
+.backgroundActive:root :global([data-coding-strip] [data-coding-chip][data-active]),
+.backgroundActive:root :global([data-pane-tab][data-active]) {
+	background: color-mix(in srgb, var(--cn-wallpaper-fill) var(--cn-wallpaper-chrome-opacity, 22%), transparent);
+}
+/* Some desktop layouts host the strip in the header: tint and blur its parent only once. */
+.backgroundActive:root :global([data-frame] > header [data-coding-strip]),
+.backgroundActive:root :global([data-frame] > header [data-pane-tabs]) {
+	background: transparent;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+.backgroundActive :global([data-composer-field]) {
+	-webkit-backdrop-filter: var(--cn-wallpaper-glass-filter, none);
+	backdrop-filter: var(--cn-wallpaper-glass-filter, none);
+}
+.wallpaper {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	background: var(--cn-wallpaper-canvas);
+}
+.wallpaperMedia,
+.wallpaperMask {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.wallpaperMask {
+	background: var(--cn-wallpaper-canvas);
+	pointer-events: none;
+}
+.settingsPage {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	flex: 1;
+	overflow: hidden;
+}
+.tabs {
+	display: flex;
+	flex: none;
+	gap: 20px;
+	padding: 0 20px;
+	border-bottom: 1px solid var(--cn-line);
+}
+.tabs button {
+	appearance: none;
+	background: none;
+	color: var(--cn-secondary);
+	border: 0;
+	border-bottom: 2px solid transparent;
+	padding: 13px 0 11px;
+	margin-bottom: -1px;
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+}
+.tabs button[aria-selected="true"] {
+	color: var(--cn-text);
+	border-bottom-color: var(--cn-text);
+}
+.tabs button:focus-visible {
+	outline: 2px solid var(--cn-muted);
+	outline-offset: -1px;
+}
+.settingsPanel {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.settingsPanel[hidden] {
+	display: none;
+}
+.editor {
+	box-sizing: border-box;
+	padding: 18px 20px 22px;
+	max-width: 560px;
+	color: var(--cn-text);
+	font-size: 13px;
+	line-height: 1.5;
+}
+.editorHeading {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-bottom: 14px;
+}
+.editor h3,
+.editor h4 {
+	font-size: 13px;
+	font-weight: 600;
+	margin: 0;
+}
+.editor h4 {
+	margin: 22px 0 10px;
+}
+.editorHeading p {
+	margin: 4px 0 0;
+	color: var(--cn-secondary);
+	font-size: 12px;
+}
+.editor button {
+	font: inherit;
+	cursor: pointer;
+}
+.secondaryButton,
+.primaryButton {
+	border: 1px solid var(--cn-line);
+	border-radius: 7px;
+	padding: 6px 10px;
+	white-space: nowrap;
+	min-height: 32px;
+	transition: background-color 120ms ease;
+}
+.secondaryButton {
+	background: var(--cn-bg);
+	color: var(--cn-text);
+}
+.primaryButton {
+	background: var(--cn-raised);
+	color: var(--cn-text);
+}
+.secondaryButton:hover:not(:disabled),
+.primaryButton:hover:not(:disabled) {
+	background: var(--cn-raised);
+}
+.editor button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.editor :is(button, input, select):focus-visible {
+	outline: 2px solid var(--cn-muted);
+	outline-offset: 2px;
+}
+.preview {
+	margin: 0 0 12px;
+	position: relative;
+	height: 170px;
+	border: 1px solid var(--cn-line);
+	border-radius: 9px;
+	overflow: hidden;
+	background: var(--semantic-color-background-canvas, var(--cn-bg));
+}
+.previewMedia,
+.previewMask {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.previewMask {
+	background: var(--semantic-color-background-canvas, var(--cn-bg));
+	pointer-events: none;
+}
+.previewPane {
+	position: absolute;
+	left: 16px;
+	bottom: 16px;
+	padding: 11px 16px;
+	border: 1px solid var(--cn-line);
+	border-radius: 7px;
+	font-size: 12px;
+	pointer-events: none;
+}
+.preview:has(video) .previewPane {
+	bottom: 48px;
+}
+.previewEmpty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	height: 100%;
+	padding: 12px;
+	box-sizing: border-box;
+	color: var(--cn-secondary);
+	font-size: 12px;
+}
+.previewEmpty svg {
+	width: 20px;
+	height: 20px;
+	flex: none;
+}
+.uploadRow {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+.uploadRow output {
+	color: var(--cn-secondary);
+	font-size: 12px;
+}
+.hint {
+	font-size: 11px;
+	color: var(--cn-secondary);
+	margin: 8px 0 14px;
+	line-height: 1.6;
+}
+.fieldLabel {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+}
+.urlRow {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 16px;
+}
+.urlRow input,
+.urlRow select {
+	box-sizing: border-box;
+	min-height: 32px;
+	border: 1px solid var(--cn-line);
+	border-radius: 6px;
+	background: var(--cn-bg);
+	color: var(--cn-text);
+	font: inherit;
+	padding: 5px 8px;
+}
+.urlRow input {
+	flex: 1;
+	min-width: 0;
+}
+.urlRow select {
+	max-width: 100px;
+}
+.toggleRow {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	min-height: 34px;
+}
+.toggleRow input {
+	accent-color: var(--cn-text);
+	width: 16px;
+	height: 16px;
+}
+.sliderRow {
+	display: grid;
+	grid-template-columns: minmax(105px, 1fr) minmax(85px, 1.3fr) 44px;
+	align-items: center;
+	gap: 12px;
+	min-height: 36px;
+}
+.sliderRow label {
+	overflow-wrap: anywhere;
+	font-size: 12px;
+}
+.sliderRow input {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	accent-color: var(--cn-text);
+}
+.sliderRow output {
+	text-align: right;
+	font-size: 12px;
+	color: var(--cn-secondary);
+	font-variant-numeric: tabular-nums;
+}
+.fitRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 8px;
+	font-size: 12px;
+}
+.fitRow > fieldset {
+	margin: 0;
+	min-width: 0;
+	display: flex;
+	border: 1px solid var(--cn-line);
+	border-radius: 7px;
+	padding: 2px;
+}
+.fitRow button {
+	border: 0;
+	border-radius: 4px;
+	color: var(--cn-secondary);
+	background: none;
+	padding: 4px 13px;
+}
+.fitRow button[aria-pressed="true"] {
+	background: var(--cn-raised);
+	color: var(--cn-text);
+}
+.editorFooter {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	border-top: 1px solid var(--cn-line);
+	padding-top: 14px;
+	margin-top: 16px;
+}
+.editorFooter span {
+	color: var(--cn-secondary);
+	font-size: 11px;
+}
+.error {
+	font-size: 12px;
+	color: var(--cn-text);
+	border-left: 2px solid var(--cn-muted);
+	padding-left: 9px;
+}
+.desktopHint {
+	color: var(--cn-secondary);
+	font-size: 13px;
+	line-height: 1.7;
+	padding: 20px;
+	max-width: 520px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.editor button {
+		transition: none;
+	}
+}
+@media (max-width: 799px) {
+	.wallpaper {
+		display: none;
+	}
+}
+
+.uploadProgress {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	color: var(--cn-secondary);
+	font-size: 12px;
+	margin: 0 0 12px;
+	overflow-wrap: anywhere;
+}
+.uploadProgress strong {
+	color: var(--cn-text);
+	font-weight: 500;
+}
+
+.feedback {
+	display: flow-root;
+}
+
+.previewChrome {
+	position: absolute;
+	inset: 0 0 auto;
+	padding: 7px 12px;
+	border-bottom: 1px solid var(--cn-line);
+	font-size: 11px;
+	pointer-events: none;
+}
+
+.error button {
+	margin-inline-start: 8px;
+}
+
+.policyWarning {
+	padding: 10px 12px;
+	border: 1px solid color-mix(in srgb, #f59e0b 50%, var(--cn-line));
+	border-inline-start: 3px solid #f59e0b;
+	border-radius: 7px;
+	background: color-mix(in srgb, #f59e0b 12%, var(--cn-bg));
+	color: #9a3412;
+	animation: policyAttention 900ms ease-in-out 3;
+}
+.warningTitle {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+.policyWarning button {
+	color: inherit;
+	border-color: color-mix(in srgb, #f59e0b 60%, var(--cn-line));
+	background: color-mix(in srgb, #f59e0b 10%, var(--cn-bg));
+}
+@keyframes policyAttention {
+	0%,
+	100% {
+		background-color: color-mix(in srgb, #f59e0b 12%, var(--cn-bg));
+	}
+	50% {
+		background-color: color-mix(in srgb, #f59e0b 28%, var(--cn-bg));
+	}
+}
+@media (prefers-color-scheme: dark) {
+	.policyWarning {
+		color: #fdba74;
+	}
+}
+:global([data-color-scheme="dark"]) .policyWarning {
+	color: #fdba74;
+}
+:global([data-color-scheme="light"]) .policyWarning {
+	color: #9a3412;
+}
+@media (prefers-reduced-motion: reduce) {
+	.policyWarning {
+		animation: none;
+	}
+}
+
+/* The native dock fade is opaque canvas with a mask; it creates hard side edges over wallpaper. */
+.backgroundActive:root
+:global([data-main-foot] > div:first-child:not([data-composer]):not(:has([data-composer])))::before {
+	content: none;
+	background: none;
+	mask-image: none;
+}

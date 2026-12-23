@@ -1,0 +1,56 @@
+.popup {
+	width: min(380px, calc(100vw - 48px));
+	box-sizing: border-box;
+	padding: 22px;
+	border: 1px solid var(--cn-line);
+	border-radius: 12px;
+	color: var(--cn-text);
+	background: var(--cn-bg);
+	box-shadow: 0 16px 60px rgb(0 0 0 / 0.22);
+}
+.popup::backdrop {
+	background: var(--semantic-color-background-backdrop, rgb(0 0 0 / 0.4));
+}
+.popup h2 {
+	margin: 0 0 10px;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+}
+.popup p {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.8;
+	color: var(--cn-secondary);
+}
+.actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 22px;
+}
+.actions button {
+	min-height: 34px;
+	padding: 6px 12px;
+	border: 1px solid var(--cn-line);
+	border-radius: 7px;
+	background: var(--cn-bg);
+	color: var(--cn-text);
+	font: inherit;
+	cursor: pointer;
+}
+.actions .confirm {
+	background: var(--cn-raised);
+	border-color: var(--cn-secondary);
+}
+.actions button:hover:not(:disabled) {
+	background: var(--cn-raised);
+}
+.actions button:focus-visible {
+	outline: 2px solid var(--cn-mark);
+	outline-offset: 2px;
+}
+.actions button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}

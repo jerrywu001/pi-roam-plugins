@@ -1,0 +1,52 @@
+{
+	"name": "@jerrywu001/pi-roam-conversation-nav",
+	"version": "0.1.0",
+	"description": "Conversation timeline navigation, search, bookmarks, composer shortcuts and local desktop backgrounds for Pi Roam.",
+	"type": "module",
+	"license": "MIT",
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"keywords": [
+		"pi-roam-plugin",
+		"pi-roam",
+		"conversation",
+		"navigation"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/jerrywu001/pi-roam-plugins.git",
+		"directory": "packages/conversation-nav"
+	},
+	"homepage": "https://github.com/jerrywu001/pi-roam-plugins/tree/main/packages/conversation-nav",
+	"bugs": {
+		"url": "https://github.com/jerrywu001/pi-roam-plugins/issues"
+	},
+	"files": [
+		"*.ts",
+		"*.tsx",
+		"*.css",
+		"plugin.json",
+		"tsconfig.json",
+		"biome.json",
+		"README.md",
+		"CHANGELOG.md",
+		"docs/",
+		"LICENSE",
+		"assets/"
+	],
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.10.0"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-roam": "1.11.0"
+	},
+	"scripts": {
+		"format": "biome check --write .",
+		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
+		"test": "node --import @earendil-works/pi-roam/v1/testing/register --test \"test/*.test.ts\""
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
