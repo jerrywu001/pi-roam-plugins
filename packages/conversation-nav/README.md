@@ -17,7 +17,7 @@ pi-roam plugin install git:github.com/jerrywu001/pi-roam-plugins@main
 npm 发布后才可使用：
 
 ```sh
-pi-roam plugin install npm:@jerrywu001/pi-roam-conversation-nav
+pi-roam plugin install npm:@wc57242263/pi-roam-conversation-nav
 ```
 
 完整说明：[安装与更新](https://github.com/jerrywu001/pi-roam-plugins/blob/main/docs/installation.md)、[发布流程](https://github.com/jerrywu001/pi-roam-plugins/blob/main/docs/releasing.md)。
@@ -58,8 +58,8 @@ pi-roam plugin install npm:@jerrywu001/pi-roam-conversation-nav
 
 ```sh
 npm ci --ignore-scripts
-npm run check --workspace @jerrywu001/pi-roam-conversation-nav
-npm test --workspace @jerrywu001/pi-roam-conversation-nav
+npm run check --workspace @wc57242263/pi-roam-conversation-nav
+npm test --workspace @wc57242263/pi-roam-conversation-nav
 npm run pack:plugin -- conversation-nav
 ```
 

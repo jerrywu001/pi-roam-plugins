@@ -5,7 +5,7 @@
 ## 1. 发布前检查
 
 - 确认目标插件、变更范围、版本和 changelog。
-- npm name 与 Pi name 不同；首发前确认对 `@jerrywu001` npm scope 有发布权限。若 npm 账号不同，先决定真实 scope，更新安装文档；不要修改已有 Pi 身份。
+- npm name 与 Pi name 不同；首发前确认对 `@wc57242263` npm scope 有发布权限。若 npm 账号不同，先决定真实 scope，更新安装文档；不要修改已有 Pi 身份。
 - MIT 许可证已获仓库所有者确认，根与子插件包均包含 LICENSE。
 - SDK 与宿主版本支持有证据，必要的存储迁移有测试。
 - 当前 1.10.0 宿主上的开发目录仍独立存在；发布不会自动切换这台 Pi 的来源。
@@ -20,7 +20,7 @@ npm run pack:plugin -- conversation-nav
 `pack:plugin` 检查清单与包版本、许可证和包文件列表，输出到忽略提交的 `artifacts/`。再检查：
 
 ```sh
-tar -tzf artifacts/jerrywu001-pi-roam-conversation-nav-0.1.0.tgz
+tar -tzf artifacts/wc57242263-pi-roam-conversation-nav-0.1.0.tgz
 ```
 
 不应包含 node_modules、测试目录、调试截图、背景文件、.env、.npmrc 或本机配置。源码无需构建 dist。GitHub Actions 的 Package 工作流只做这些检查并保存 artifact，不执行发布。
@@ -53,7 +53,7 @@ npm publish --workspace packages/conversation-nav --access public
 使用需要 2FA 的账号时，按 npm 的浏览器/验证码提示完成。发布后验证：
 
 ```sh
-npm view @jerrywu001/pi-roam-conversation-nav version
+npm view @wc57242263/pi-roam-conversation-nav version
 ```
 
 只有查询到刚发布的版本，才把 README 的“未发布”状态改为真实发布状态。
@@ -75,10 +75,10 @@ gh release create conversation-nav/v0.1.0 --title "Conversation Navigator 0.1.0"
 npm 成功发布后：
 
 ```sh
-pi-roam plugin install npm:@jerrywu001/pi-roam-conversation-nav@0.1.0
+pi-roam plugin install npm:@wc57242263/pi-roam-conversation-nav@0.1.0
 ```
 
-不固定版本则用 `npm:@jerrywu001/pi-roam-conversation-nav`；以后检查并更新来源。参见 [安装文档](installation.md)。已有同名 folder/Git 来源时，先迁移，不能重复安装。
+不固定版本则用 `npm:@wc57242263/pi-roam-conversation-nav`；以后检查并更新来源。参见 [安装文档](installation.md)。已有同名 folder/Git 来源时，先迁移，不能重复安装。
 
 ## 以后做自动发布
 

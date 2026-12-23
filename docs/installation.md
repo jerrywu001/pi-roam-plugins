@@ -37,9 +37,9 @@ pi-roam plugin install "$PWD/packages/conversation-nav"
 **当前 npm 包未发布，下列命令在首发成功后才可使用：**
 
 ```sh
-pi-roam plugin install npm:@jerrywu001/pi-roam-conversation-nav
+pi-roam plugin install npm:@wc57242263/pi-roam-conversation-nav
 # 固定版本：仅在该版本真实发布后使用
-pi-roam plugin install npm:@jerrywu001/pi-roam-conversation-nav@0.1.0
+pi-roam plugin install npm:@wc57242263/pi-roam-conversation-nav@0.1.0
 ```
 
 无需自己复制 node_modules 或编译插件，Pi 会管理来源的依赖和构建。普通 npm 安装不会把包注册成 Pi 插件，使用 Pi 的 install 命令。

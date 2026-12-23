@@ -11,7 +11,7 @@ if (fs.existsSync(dir)) throw new Error("Package already exists; nothing overwri
 const base = JSON.parse(fs.readFileSync(path.join(root, "packages/conversation-nav/package.json"), "utf8"));
 const pkg = {
 	...base,
-	name: `@jerrywu001/pi-roam-${slug}`,
+	name: `@wc57242263/pi-roam-${slug}`,
 	description,
 	keywords: ["pi-roam-plugin", "pi-roam", slug],
 	version: "0.1.0",
