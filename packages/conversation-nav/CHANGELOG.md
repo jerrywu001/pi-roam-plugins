@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Add English documentation, covers, screenshots and a demo video. The Chinese documentation moves to `*.zh-CN.md`.
 - Recommend in-app Git installation on desktop. Distinguish a missing terminal CLI from a Pi server without npm.
 
 ## [0.1.0]

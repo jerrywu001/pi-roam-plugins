@@ -1,14 +1,16 @@
-# 独立插件发布流程
+# Independent plugin release process
 
-公开 GitHub 仓库、生成源码包和发布 npm 是三件事。会话工具箱 `@wc57242263/pi-roam-conversation-toolkit@0.1.0` 已发布，GitHub Actions 仍不自动发布 npm。下面用于说明后续版本的发布步骤。
+English | [简体中文](releasing.zh-CN.md)
 
-## 1. 发布前检查
+A public GitHub repository, a generated source package and an npm release are three separate things. Conversation Toolkit `@wc57242263/pi-roam-conversation-toolkit@0.1.0` is already published; GitHub Actions still does not publish to npm automatically. The steps below describe releases for later versions.
 
-- 确认目标插件、变更范围、版本和 changelog。
-- npm name 与 Pi name 不同；首发前确认对 `@wc57242263` npm scope 有发布权限。若 npm 账号不同，先决定真实 scope，更新安装文档；不要修改已有 Pi 身份。
-- MIT 许可证已获仓库所有者确认，根与子插件包均包含 LICENSE。
-- SDK 与宿主版本支持有证据，必要的存储迁移有测试。
-- 当前 1.10.0 宿主上的开发目录仍独立存在；发布不会自动切换这台 Pi 的来源。
+## 1. Pre-release checks
+
+- Confirm the target plugin, scope of changes, version and changelog.
+- npm name and Pi name differ; before a first release, confirm publishing rights for the `@wc57242263` npm scope. If the npm account differs, decide the real scope first and update the installation docs; do not change an existing Pi identity.
+- The repository owner has confirmed the MIT license, and both the root and plugin packages include LICENSE.
+- There is evidence for SDK and host version support, and any necessary storage migrations are tested.
+- The development folder on the current 1.10.0 host still exists separately; releasing does not switch this Pi's source automatically.
 
 ```sh
 npm ci --ignore-scripts
@@ -17,17 +19,17 @@ npm test
 npm run pack:plugin -- conversation-nav
 ```
 
-`pack:plugin` 检查清单与包版本、许可证和包文件列表，输出到忽略提交的 `artifacts/`。再检查：
+`pack:plugin` checks manifest and package versions, license and the package file list, writing to the gitignored `artifacts/`. Then check:
 
 ```sh
 tar -tzf artifacts/wc57242263-pi-roam-conversation-toolkit-0.1.0.tgz
 ```
 
-不应包含 node_modules、测试目录、调试截图、背景文件、.env、.npmrc 或本机配置。源码无需构建 dist。GitHub Actions 的 Package 工作流只做这些检查并保存 artifact，不执行发布。
+It should not contain node_modules, test directories, debug screenshots, background files, .env, .npmrc or local config. Source needs no dist build. GitHub Actions' Package workflow only runs these checks and saves the artifact; it does not publish.
 
-## 2. 版本提交
+## 2. Version commit
 
-`0.1.0` 已发布。后续变更请选择新版本，例如：
+`0.1.0` is published. For later changes choose a new version, for example:
 
 ```sh
 npm run version:plugin -- conversation-nav 0.1.1
@@ -35,14 +37,14 @@ npm install --package-lock-only --ignore-scripts
 npm run format
 npm run check
 npm test
-# 更新插件 CHANGELOG 后提交
+# update the plugin CHANGELOG, then commit
 ```
 
-已发布的 npm 版本不可复用。tag 建议 `conversation-toolkit/v0.1.0`，每个插件独立递增。tag 指向整仓快照，不改变 Git 来源安装整套的事实。
+Published npm versions cannot be reused. Tags should look like `conversation-toolkit/v0.1.0`, incremented per plugin. A tag points at a whole-repository snapshot and does not change the fact that Git source installs the whole collection.
 
-## 3. 登录并发布 npm
+## 3. Sign in and publish to npm
 
-这一步由有权限的人登录。**不要提交 npm token，不要把验证码发给助手。**
+Someone with permissions performs this step. **Do not commit npm tokens, and do not send verification codes to assistants.**
 
 ```sh
 npm login
@@ -50,17 +52,17 @@ npm whoami
 npm publish --workspace packages/conversation-nav --access public
 ```
 
-使用需要 2FA 的账号时，按 npm 的浏览器/验证码提示完成。发布后验证：
+Accounts requiring 2FA follow npm's browser/code prompts. After publishing, verify:
 
 ```sh
 npm view @wc57242263/pi-roam-conversation-toolkit version
 ```
 
-只有查询到刚发布的版本，才把 README 的“未发布”状态改为真实发布状态。
+Only once the newly published version is returned should the README's "not published" status change to published.
 
 ## 4. GitHub release
 
-版本检查完成并提交后，再创建对应 tag/release，例如首次发布：
+After version checks pass and are committed, create the corresponding tag/release, for example for the first release:
 
 ```sh
 git tag conversation-toolkit/v0.1.0
@@ -68,14 +70,14 @@ git push origin conversation-toolkit/v0.1.0
 gh release create conversation-toolkit/v0.1.0 --title "Conversation Toolkit 0.1.0" --notes-file <prepared-release-notes.md>
 ```
 
-尖括号是占位值。Release notes 应说明功能、兼容性、存储变动和已验证安装命令。可以附 tgz 供审查，但 Pi 官方已核实的来源格式是 Git/npm/folder，不要承诺直接安装 release tarball URL。
+Angle brackets are placeholders. Release notes should describe features, compatibility, storage changes and verified installation commands. You may attach the tgz for review, but Pi's officially verified source formats are Git/npm/folder; do not promise installing directly from a release tarball URL.
 
-## 5. 用户安装与更新
+## 5. User installation and updates
 
-发布后分别核对注册表版本和 Pi 的「添加插件 → 查找」结果。注册表有这个包，不等于所有 Pi 都能通过 npm 安装。推荐桌面用户在软件里添加 Git 来源；只有运行 Pi 的服务端能使用 npm 时，才提供单插件 npm 安装选项。不要让用户为了验证新来源先卸载正常工作的版本。见 [安装与排错](installation.md)。
+After publishing, verify the registry version and Pi's **Add plugin → Look up** result separately. Having the package in the registry does not mean every Pi can install it via npm. Desktop users are advised to add the Git source in the app; offer single-plugin npm installation only when the server running Pi can use npm. Do not ask users to uninstall a working version just to test a new source. See [Installation and troubleshooting](installation.md).
 
-## 以后做自动发布
+## Automated publishing later
 
-优先使用 npm Trusted Publishing / GitHub OIDC，而不是长期 npm token。需要包所有者在 npm 配置可信仓库、工作流及环境；完成首发与权限配置前，不接入“推 tag 就发布”的自动化。
+Prefer npm Trusted Publishing / GitHub OIDC over long-lived npm tokens. Package owners must configure trusted repositories, workflows and environments on npm; until the first release and permissions are configured, do not wire up "push a tag to publish" automation.
 
-已发布 tarball 不可覆盖。GitHub README 的后续修正不会自动改写 npm 已发布的 0.1.0 包内文档；随下一版本一并发布这些文档更新。
+Published tarballs cannot be overwritten. Later GitHub README fixes do not automatically rewrite docs inside the published npm 0.1.0 package; ship those doc updates with the next version.
