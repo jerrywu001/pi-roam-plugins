@@ -1,8 +1,15 @@
 # Pi Roam Plugins
 
-**会话工具箱（Conversation Toolkit）** 给 Pi Roam 的长对话加上刻度导航、搜索和书签。写到一半想插问一句？按 <kbd>Ctrl</kbd> + <kbd>S</kbd> 暂存，发完接着写。
+<p>
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/cover-mobile.webp">
+    <img src="packages/conversation-nav/assets/cover.webp" alt="Pi Roam 会话工具箱：刻度导航、会话搜索、消息书签、暂存与快捷键、图片与视频背景" width="100%">
+  </picture>
+</p>
 
-[安装](#安装)　[设置入口](#设置入口)　[图文指南](packages/conversation-nav/)　[快捷键](packages/conversation-nav/#快捷键速查)　[更新与排错](docs/installation.md)
+用**会话工具箱**找回长对话里的关键回答。写到一半想插问一句？按 <kbd>Ctrl + S</kbd> 暂存，发完接着写。
+
+[安装](#安装)　[设置入口](#设置入口)　[图文指南](packages/conversation-nav/)　[快捷键](packages/conversation-nav/#快捷键速查)　[排错](docs/installation.md)
 
 ## 安装
 

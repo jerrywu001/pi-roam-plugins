@@ -2,7 +2,14 @@
 
 会话工具箱是 Pi Roam 的原生插件。用刻度、搜索和书签找回原文；在输入框里复用提问、暂存草稿；在桌面设置图片或视频背景。
 
-[安装](#安装)　[设置入口](#设置入口)　[刻度导航](#刻度导航)　[搜索与书签](#搜索与书签)　[输入框](#输入框)　[快捷键](#快捷键速查)　[桌面背景](#桌面背景)
+<p>
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/cover-mobile.webp">
+    <img src="https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/cover.webp" alt="Pi Roam 会话工具箱：刻度导航、会话搜索、消息书签、暂存与快捷键、图片与视频背景" width="100%">
+  </picture>
+</p>
+
+[安装](#安装) [设置](#设置入口) [导航](#刻度导航) [搜索与书签](#搜索与书签) [输入](#输入框) [快捷键](#快捷键速查) [背景](#桌面背景)
 
 ## 安装
 
