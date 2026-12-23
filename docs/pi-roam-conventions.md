@@ -1,62 +1,64 @@
-# Pi Roam 插件规范与仓库决策
+# Pi Roam plugin conventions and repository decisions
 
-本页记录本仓库的结构与分发依据。调研日期：2026-12-23；对照已安装 1.10.0 文档、官方 GitHub main 文档和 npm 1.11.0。main 会继续变化，不能把未来规划视为已经实现。
+English | [简体中文](pi-roam-conventions.zh-CN.md)
 
-## 官方依据
+This page records the structure and distribution rationale of this repository. Research date: 2026-12-23; compared against installed 1.10.0 docs, official GitHub main docs and npm 1.11.0. main keeps changing; do not treat future plans as already implemented.
 
-- [Writing plugins](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/writing-plugins.md)：创建、依赖、检查、源码发布和安装。
-- [Plugins and kinds](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/plugins.md)：manifest、布局 A–F、contracts、宿主包。
-- [Target API](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/target-api.md)：Plugin sources、更新与权限；这是目标规范，具体行为还要核对当前实现。
-- [UI extension points](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/ui-extension-points.md)：侧栏、标题栏、composer 等扩展。
+## Official sources
 
-## 多插件使用官方布局 E
+- [Writing plugins](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/writing-plugins.md): creation, dependencies, checks, source distribution and installation.
+- [Plugins and kinds](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/plugins.md): manifest, layouts A–F, contracts, host packages.
+- [Target API](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/target-api.md): plugin sources, updates and permissions; this is the target spec, and actual behavior must still be checked against the current implementation.
+- [UI extension points](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/ui-extension-points.md): sidebar, title bar, composer and other extensions.
 
-根 `workspaces: ["packages/*"]` 管理 npm 工作区，`chord.plugins: ["packages/*"]` 让 Pi 从仓库发现插件。每个子目录包含完整插件：
+## Multi-plugin official layout E
+
+Root `workspaces: ["packages/*"]` manages npm workspaces, and `chord.plugins: ["packages/*"]` lets Pi discover plugins from the repository. Each subdirectory contains a complete plugin:
 
 ```text
 packages/<slug>/
-  package.json         # npm 包身份、peer、开发依赖、发布文件白名单
-  plugin.json          # Pi 插件身份、版本、标题、描述
-  plugin.ts            # 同一插件名称的 maker
-  web.tsx / server.ts / worker.ts  # 按需要提供，不必三个都存在
-  contract*.ts         # 只有确实需要公开 API 时才增加
+  package.json         # npm package identity, peer, dev dependencies, published file allowlist
+  plugin.json          # Pi plugin identity, version, title, description
+  plugin.ts            # maker for the same plugin name
+  web.tsx / server.ts / worker.ts  # provided as needed; all three are not required
+  contract*.ts         # added only when a public API is genuinely needed
   test/
   README.md / CHANGELOG.md / LICENSE
 ```
 
-本仓库没有根级 `plugin.json`，避免被当成另一个插件。根 npm 包保持 private。
+This repository has no root-level `plugin.json`, to avoid being treated as another plugin. The root npm package stays private.
 
-## 名称不要混淆
+## Don't confuse the names
 
-| 项目 | 当前值 | 是否独立 |
+| Item | Current value | Independent? |
 | --- | --- | --- |
-| 展示名称 | `会话工具箱 / Conversation Toolkit` | 可调整，不改存储身份 |
-| GitHub 仓库 | `jerrywu001/pi-roam-plugins` | 多插件共享 |
-| 工作区目录 | `packages/conversation-nav` | 每插件独立 |
-| Pi 插件身份 | `wuchao.conversation-nav` | 发布后保持稳定 |
-| npm 包 | `@wc57242263/pi-roam-conversation-toolkit` | 每插件独立；首发前核对 npm scope 权限 |
+| Display title | `Conversation Toolkit` | Adjustable; does not change stored identity |
+| GitHub repository | `jerrywu001/pi-roam-plugins` | Shared by multiple plugins |
+| Workspace directory | `packages/conversation-nav` | One per plugin |
+| Pi plugin identity | `wuchao.conversation-nav` | Stable once published |
+| npm package | `@wc57242263/pi-roam-conversation-toolkit` | One per plugin; verify npm scope permissions before first release |
 
-修改仓库名或 npm 包名，不要求修改 Pi 身份。`pi.`、`earendil.` 是保留命名空间。manifest 和 package 的版本必须一致；源码清单及 README 放在插件目录内。
+Renaming the repository or npm package does not require changing the Pi identity. `pi.` and `earendil.` are reserved namespaces. Manifest and package versions must match; source manifests and README live inside the plugin directory.
 
-## 依赖与源码发布
+## Dependencies and source distribution
 
-- ESM：`type: module`。
-- Pi SDK 是 peer + devDependency，不是普通 dependency；React、React DOM、Elanor 等宿主包也不随插件复制打包。
-- 对 Pi 的导入使用 `/v1*` 公共入口，不导入 checkout 的内部路径。
-- 发布 TS / TSX / CSS 源码，无需构建 dist；`exports` 只暴露确实有的 contract，不暴露 own 文件。当前 UI 插件不声明对外 contract exports。
-- tsconfig / Biome 继承 SDK 配置；SDK 开发依赖固定版本，锁文件纳入 Git。
-- 包元数据使用 `pi-roam-plugin` keyword，仓库添加同名 topic；MIT 许可随每个插件包分发。
+- ESM: `type: module`.
+- Pi SDK is peer + devDependency, not a regular dependency; host packages such as React, React DOM and Elanor are not bundled with the plugin.
+- Imports from Pi use `/v1*` public entry points, not internal checkout paths.
+- Publish TS / TSX / CSS source without a dist build; `exports` exposes only contracts that actually exist, not own files. Current UI plugins declare no external contract exports.
+- tsconfig / Biome inherit SDK config; SDK dev dependencies are pinned and the lockfile is committed.
+- Package metadata uses the `pi-roam-plugin` keyword, and the repository adds the same topic; MIT license ships with each plugin package.
 
-## SDK 版本的实际结果
+## Actual SDK version findings
 
-1.10.0 是本机运行版本，但 npm 查询该精确版本返回不存在。npm 已提供 1.11.0。因此公开仓库使用 1.11.0 开发依赖，并保留经过本机运行的 `^1.10.0` peer 范围。
+1.10.0 is the version running locally, but querying npm for that exact version returns not found. npm provides 1.11.0. The public repository therefore uses the 1.11.0 dev dependency while keeping the peer range `^1.10.0` verified locally.
 
-本仓库执行干净 npm 安装、类型检查和模型测试，不能把它等同于所有宿主版本的浏览器回归。涉及 DOM 标记的代码，更新 SDK 后仍需在相应 Pi 版本验证页面。历史上复制发行版依赖的本机临时办法没有进入此仓库。
+This repository runs a clean npm install, type checks and model tests; that is not equivalent to browser regression on every host version. Code that touches DOM markers still needs verification in the corresponding Pi version after SDK updates. Local workarounds that copied distribution dependencies historically did not enter this repository.
 
-## 分发决策
+## Distribution decisions
 
-- GitHub：现在公开代码、规范、开发与发布流程。
-- Git 来源：安装整个集合，桌面用户优先选择；`main` 可更新但可能变化，稳定使用固定 commit/tag。
-- npm：每插件一个包，要求 Pi 服务端能调用 npm。终端可用的 npm 不一定能被桌面版 Pi 识别。
-- 各插件独立 semver，Git tag 使用 `<slug>/v<version>`；这只是版本标签，不会让 Git 来源自动只选择该子插件。
-- 不声称存在未经核实的“官方市场审核上架”流程。已核实的安装入口是 Plugins → Add plugin 和 `pi-roam plugin install`。
+- GitHub: code, conventions, development and release process are public now.
+- Git source: installs the whole collection; preferred for desktop users. `main` updates but may change; pin a commit/tag for stability.
+- npm: one package per plugin, requiring the Pi server to be able to invoke npm. npm working in a terminal is not necessarily visible to desktop Pi.
+- Each plugin uses independent semver; Git tags use `<slug>/v<version>`. This is only a version tag; it does not make a Git source select just that plugin.
+- Do not claim an unverified "official marketplace review listing" process exists. Verified installation entry points are Plugins → Add plugin and `pi-roam plugin install`.
