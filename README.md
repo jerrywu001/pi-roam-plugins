@@ -9,7 +9,7 @@
 
 用**会话工具箱**找回长对话里的关键回答。写到一半想插问一句？按 <kbd>Ctrl + S</kbd> 暂存，发完接着写。
 
-[安装](#安装)　[设置入口](#设置入口)　[图文指南](packages/conversation-nav/)　[快捷键](packages/conversation-nav/#快捷键速查)　[排错](docs/installation.md)
+[安装](#安装)　[设置入口](#设置入口)　[图文指南](packages/conversation-nav/)　[快捷键](packages/conversation-nav/#快捷键速查)　[图片视频背景用法](packages/conversation-nav/#桌面背景)　[排错](docs/installation.md)
 
 ## 安装
 
