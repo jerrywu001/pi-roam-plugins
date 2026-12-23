@@ -27,7 +27,7 @@ tar -tzf artifacts/wc57242263-pi-roam-conversation-toolkit-0.1.0.tgz
 
 ## 2. 版本提交
 
-现有版本 `0.1.0` 可作为首次发布；后续变更再选择新版本：
+`0.1.0` 已发布。后续变更请选择新版本，例如：
 
 ```sh
 npm run version:plugin -- conversation-nav 0.1.1
@@ -72,13 +72,7 @@ gh release create conversation-toolkit/v0.1.0 --title "Conversation Toolkit 0.1.
 
 ## 5. 用户安装与更新
 
-优先在 Pi 的 Plugins → Add plugin 中填写 `npm:@wc57242263/pi-roam-conversation-toolkit`。只有终端已能识别 `pi-roam` 命令时，才使用下面的 CLI 等价命令：
-
-```sh
-pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit@0.1.0
-```
-
-不固定版本则用 `npm:@wc57242263/pi-roam-conversation-toolkit`；以后检查并更新来源。参见 [安装文档](installation.md)。已有同名 folder/Git 来源时，先迁移，不能重复安装。
+发布后分别核对注册表版本和 Pi 的「添加插件 → 查找」结果。注册表有这个包，不等于所有 Pi 都能通过 npm 安装。推荐桌面用户在软件里添加 Git 来源；只有运行 Pi 的服务端能使用 npm 时，才提供单插件 npm 安装选项。不要让用户为了验证新来源先卸载正常工作的版本。见 [安装与排错](installation.md)。
 
 ## 以后做自动发布
 

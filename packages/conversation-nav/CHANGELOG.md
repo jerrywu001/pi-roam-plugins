@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Make in-app source installation the primary path; explain the optional CLI prerequisite and command-not-found recovery.
+- Recommend in-app Git installation on desktop. Distinguish a missing terminal CLI from a Pi server without npm.
 
 ## [0.1.0]
 

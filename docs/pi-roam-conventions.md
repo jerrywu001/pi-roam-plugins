@@ -56,7 +56,7 @@ packages/<slug>/
 ## 分发决策
 
 - GitHub：现在公开代码、规范、开发与发布流程。
-- Git 来源：安装整个集合，适合开发者；`main` 可更新但可能变化，稳定使用固定 commit/tag。
-- npm：未来每插件一个包，使用者只安装需要的插件；不是发布根工作区包。
+- Git 来源：安装整个集合，桌面用户优先选择；`main` 可更新但可能变化，稳定使用固定 commit/tag。
+- npm：每插件一个包，要求 Pi 服务端能调用 npm。终端可用的 npm 不一定能被桌面版 Pi 识别。
 - 各插件独立 semver，Git tag 使用 `<slug>/v<version>`；这只是版本标签，不会让 Git 来源自动只选择该子插件。
 - 不声称存在未经核实的“官方市场审核上架”流程。已核实的安装入口是 Plugins → Add plugin 和 `pi-roam plugin install`。

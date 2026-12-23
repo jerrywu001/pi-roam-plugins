@@ -2,54 +2,28 @@
 
 **会话工具箱**：为 Pi Roam 提供长会话导航、关键词搜索、书签、输入框快捷键和本地桌面图片 / 视频背景。版本 0.1.0，已发布到 npm。
 
-## 安装：npm / Git 两种方式
+## 安装
 
-**推荐在 Pi Roam 软件内操作，不需要打开终端，也不要求系统有 `pi-roam` 命令。**
+在 Pi Roam 打开 **插件 → 添加插件**，把下面一行粘贴到「来源」，点 **查找**。核对预览中的 `Conversation Toolkit` 和权限，再确认安装。无需打开终端。
 
-1. 启动 Pi Roam，打开 **Plugins（插件）** 页面。
-2. 点击 **Add plugin（添加插件）**。
-3. 选择下面一种来源，把完整字符串粘贴到来源输入框，检查预览后确认安装。
-
-### 方法一：npm 单插件安装（推荐，已发布）
-
-填入：
-
-```text
-npm:@wc57242263/pi-roam-conversation-toolkit
-```
-
-已发布版本 **0.1.0**：[查看 npm 包](https://www.npmjs.com/package/@wc57242263/pi-roam-conversation-toolkit)。此方式只安装会话工具箱，不安装整个集合。
-
-### 方法二：Git 安装最新源码
-
-填入：
+**Git · 桌面版推荐**　安装仓库里的插件集合，跟随 `main` 更新。
 
 ```text
 git:github.com/jerrywu001/pi-roam-plugins@main
 ```
 
-Git 来源会发现仓库中的整个插件集合，适合体验最新代码；可在 Plugins 页面分别开关插件。`main` 会继续更新，稳定使用可固定到经过验证的完整 commit 或已存在的 tag。
-
-> **已有本地、Git 或旧 npm 来源时，先移除旧来源，再添加新来源，不要重复安装同一个插件。** 保留旧源码目录，不要清除 Pi 数据库或浏览器站点数据。更名保留内部身份和存储键，不主动迁移或清空设置、书签与背景。
-
 <details>
-<summary>可选：已经配置 Pi Roam CLI 的终端用户</summary>
+<summary>npm · 只装会话工具箱（要求 Pi 服务端能使用 npm）</summary>
 
-只有终端已经能识别 `pi-roam` 命令时，才使用下面的等价命令：
-
-```sh
-# npm：只安装会话工具箱
-pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit
-
-# 或 Git：安装仓库中的插件集合
-pi-roam plugin install git:github.com/jerrywu001/pi-roam-plugins@main
+```text
+npm:@wc57242263/pi-roam-conversation-toolkit
 ```
 
-如果出现 `zsh: command not found: pi-roam`，只是终端没有找到 CLI，不表示插件损坏。请直接使用上面的软件内添加来源步骤，无需为了安装插件额外安装另一份 Pi Roam。
+[查看 npm 包](https://www.npmjs.com/package/@wc57242263/pi-roam-conversation-toolkit)。如果「查找」提示 `npm isn't available to this Pi`，请换用上面的 Git 来源。终端能运行 npm，不代表 Pi 自带的运行环境也能用。
 
 </details>
 
-精确版本固定、检查更新与来源迁移见 [安装文档](https://github.com/jerrywu001/pi-roam-plugins/blob/main/docs/installation.md)。插件服务端是可信代码，具备宿主机器权限，不是沙箱；安装前请检查来源与权限提示。
+已装 Git 版就直接在「插件」页更新，不必卸载或再装 npm 版。[更新、切换来源与排错](https://github.com/jerrywu001/pi-roam-plugins/blob/main/docs/installation.md)
 
 ## 先找到设置入口
 
@@ -57,7 +31,7 @@ pi-roam plugin install git:github.com/jerrywu001/pi-roam-plugins@main
 
 还可以从这两个位置进入：
 
-- **会话内**：阅读区左侧刻度导航的底部齿轮图标，打开工具箱设置。
+- **会话内**：将鼠标移到阅读区左侧的刻度上，点击放大镜上方出现的齿轮。
 - **账户设置**：打开右上角账户菜单，进入个人设置后，在设置侧栏选择「会话工具箱」。
 
 设置分为两页：
@@ -172,7 +146,7 @@ pi-roam plugin install git:github.com/jerrywu001/pi-roam-plugins@main
 
 ### 6. 图片背景：上传、外链与实时预览
 
-先进入设置：在 Coding 左侧「搜索」下方点 **「会话工具箱设置」**，无需打开会话；也可从会话刻度下方的设置图标，或账户菜单里的「会话工具箱」进入。
+先进入设置：在 Coding 左侧「搜索」下方点 **「会话工具箱设置」**，无需打开会话；也可从会话刻度上方的设置图标，或账户菜单里的「会话工具箱」进入。
 
 切到「背景」：
 
