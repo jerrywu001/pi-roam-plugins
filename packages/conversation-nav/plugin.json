@@ -2,6 +2,6 @@
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "wuchao.conversation-nav",
 	"version": "0.1.0",
-	"title": "Conversation Navigator",
+	"title": "Conversation Toolkit",
 	"description": "Conversation timeline navigation, search, bookmarks, composer shortcuts and local desktop backgrounds for Pi Roam."
 }

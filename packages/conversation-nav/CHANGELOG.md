@@ -2,8 +2,9 @@
 
 ## [0.1.0]
 
-Initial public source preview. The npm package has not yet been published.
+Initial public source preview of Conversation Toolkit. The npm package has not yet been published.
 
+- Rename the display title and npm package to Conversation Toolkit while preserving the existing plugin ID and storage keys.
 - Add local timeline navigation, exact message placement, previews, autocomplete search and bookmarks.
 - Add successful search history, searchable help and live shortcut descriptions.
 - Add composer history, safe draft stashing, editing shortcuts and one-shot restore.

@@ -1,5 +1,5 @@
 {
-	"name": "@wc57242263/pi-roam-conversation-nav",
+	"name": "@wc57242263/pi-roam-conversation-toolkit",
 	"version": "0.1.0",
 	"description": "Conversation timeline navigation, search, bookmarks, composer shortcuts and local desktop backgrounds for Pi Roam.",
 	"type": "module",

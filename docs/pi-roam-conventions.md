@@ -26,14 +26,15 @@ packages/<slug>/
 
 本仓库没有根级 `plugin.json`，避免被当成另一个插件。根 npm 包保持 private。
 
-## 四种名称不要混淆
+## 名称不要混淆
 
 | 项目 | 当前值 | 是否独立 |
 | --- | --- | --- |
+| 展示名称 | `会话工具箱 / Conversation Toolkit` | 可调整，不改存储身份 |
 | GitHub 仓库 | `jerrywu001/pi-roam-plugins` | 多插件共享 |
 | 工作区目录 | `packages/conversation-nav` | 每插件独立 |
 | Pi 插件身份 | `wuchao.conversation-nav` | 发布后保持稳定 |
-| npm 包 | `@wc57242263/pi-roam-conversation-nav` | 每插件独立；首发前核对 npm scope 权限 |
+| npm 包 | `@wc57242263/pi-roam-conversation-toolkit` | 每插件独立；首发前核对 npm scope 权限 |
 
 修改仓库名或 npm 包名，不要求修改 Pi 身份。`pi.`、`earendil.` 是保留命名空间。manifest 和 package 的版本必须一致；源码清单及 README 放在插件目录内。
 

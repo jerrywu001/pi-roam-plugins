@@ -1,10 +1,10 @@
 export const helpUpdatesEn = {
-	sidebarSettings: "Conversation navigation settings",
+	sidebarSettings: "Conversation Toolkit settings",
 	backgroundReloadConfirmAction: "Confirm reload",
 	backgroundReloadInProgress: "Reloading…",
 	helpSettingsEntryTitle: "Open settings without a conversation",
 	helpSettingsEntryBody:
-		"In the Coding sidebar, use Conversation navigation settings below Search, even on its start screen without an open conversation. Expand a collapsed sidebar first. The existing in-conversation button remains available. From other apps, use the account menu → Conversation navigation. General settings are available on mobile; background controls stay desktop-only.",
+		"In the Coding sidebar, use Conversation Toolkit settings below Search, even on its start screen without an open conversation. Expand a collapsed sidebar first. The existing in-conversation button remains available. From other apps, use the account menu → Conversation Toolkit. General settings are available on mobile; background controls stay desktop-only.",
 	helpSearchLabel: "Search help questions",
 	helpSearchPlaceholder: "Search questions…",
 	helpSearchClear: "Clear help search",
@@ -27,12 +27,12 @@ export const helpUpdatesEn = {
 		"Each upload replaces the previous cached file; only the current PC background is retained. Media and effects stay in this browser, separate from chat attachments and original files, with no automatic device sync.",
 };
 export const helpUpdatesZh = {
-	sidebarSettings: "会话导航设置",
+	sidebarSettings: "会话工具箱设置",
 	backgroundReloadConfirmAction: "确认刷新",
 	backgroundReloadInProgress: "正在刷新…",
 	helpSettingsEntryTitle: "不打开会话，如何进入设置",
 	helpSettingsEntryBody:
-		"在 Coding 左侧栏“搜索”下面点击“会话导航设置”，即使停在开始页面、未打开任何会话也能直接进入；侧栏收起时先展开。原会话内的设置按钮继续保留。其他应用也可从账户菜单 → 会话导航进入。手机可使用常规设置，背景页签仍仅在桌面端显示。",
+		"在 Coding 左侧栏“搜索”下面点击“会话工具箱设置”，即使停在开始页面、未打开任何会话也能直接进入；侧栏收起时先展开。原会话内的设置按钮继续保留。其他应用也可从账户菜单 → 会话工具箱进入。手机可使用常规设置，背景页签仍仅在桌面端显示。",
 	helpSearchLabel: "搜索帮助问题",
 	helpSearchPlaceholder: "搜索问题…",
 	helpSearchClear: "清除帮助搜索",
@@ -55,12 +55,12 @@ export const helpUpdatesZh = {
 		"每次上传直接替换旧缓存，仅保留当前一份 PC 背景。媒体和效果只在本浏览器保存，不是聊天附件，不影响原始文件，也不自动跨设备同步。",
 };
 export const helpUpdatesDe = {
-	sidebarSettings: "Gesprächsnavigation einstellen",
+	sidebarSettings: "Gesprächswerkzeuge einstellen",
 	backgroundReloadConfirmAction: "Neuladen bestätigen",
 	backgroundReloadInProgress: "Wird neu geladen…",
 	helpSettingsEntryTitle: "Einstellungen ohne offenes Gespräch",
 	helpSettingsEntryBody:
-		"In der Coding-Seitenleiste unter Suche Gesprächsnavigation einstellen wählen, auch auf der Startseite ohne Gespräch. Eine eingeklappte Leiste zuerst aufklappen. Der bisherige Gesprächsbutton bleibt. In anderen Apps führt das Kontomenü zur Gesprächsnavigation. Allgemeine Einstellungen sind mobil verfügbar; Hintergrundoptionen nur am Desktop.",
+		"In der Coding-Seitenleiste unter Suche Gesprächswerkzeuge einstellen wählen, auch auf der Startseite ohne Gespräch. Eine eingeklappte Leiste zuerst aufklappen. Der bisherige Gesprächsbutton bleibt. In anderen Apps führt das Kontomenü zu den Gesprächswerkzeugen. Allgemeine Einstellungen sind mobil verfügbar; Hintergrundoptionen nur am Desktop.",
 	helpSearchLabel: "Hilfethemen suchen",
 	helpSearchPlaceholder: "Fragen suchen…",
 	helpSearchClear: "Hilfesuche leeren",

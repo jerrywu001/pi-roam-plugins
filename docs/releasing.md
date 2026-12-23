@@ -20,7 +20,7 @@ npm run pack:plugin -- conversation-nav
 `pack:plugin` 检查清单与包版本、许可证和包文件列表，输出到忽略提交的 `artifacts/`。再检查：
 
 ```sh
-tar -tzf artifacts/wc57242263-pi-roam-conversation-nav-0.1.0.tgz
+tar -tzf artifacts/wc57242263-pi-roam-conversation-toolkit-0.1.0.tgz
 ```
 
 不应包含 node_modules、测试目录、调试截图、背景文件、.env、.npmrc 或本机配置。源码无需构建 dist。GitHub Actions 的 Package 工作流只做这些检查并保存 artifact，不执行发布。
@@ -38,7 +38,7 @@ npm test
 # 更新插件 CHANGELOG 后提交
 ```
 
-已发布的 npm 版本不可复用。tag 建议 `conversation-nav/v0.1.0`，每个插件独立递增。tag 指向整仓快照，不改变 Git 来源安装整套的事实。
+已发布的 npm 版本不可复用。tag 建议 `conversation-toolkit/v0.1.0`，每个插件独立递增。tag 指向整仓快照，不改变 Git 来源安装整套的事实。
 
 ## 3. 登录并发布 npm
 
@@ -53,7 +53,7 @@ npm publish --workspace packages/conversation-nav --access public
 使用需要 2FA 的账号时，按 npm 的浏览器/验证码提示完成。发布后验证：
 
 ```sh
-npm view @wc57242263/pi-roam-conversation-nav version
+npm view @wc57242263/pi-roam-conversation-toolkit version
 ```
 
 只有查询到刚发布的版本，才把 README 的“未发布”状态改为真实发布状态。
@@ -63,9 +63,9 @@ npm view @wc57242263/pi-roam-conversation-nav version
 版本检查完成并提交后，再创建对应 tag/release，例如首次发布：
 
 ```sh
-git tag conversation-nav/v0.1.0
-git push origin conversation-nav/v0.1.0
-gh release create conversation-nav/v0.1.0 --title "Conversation Navigator 0.1.0" --notes-file <prepared-release-notes.md>
+git tag conversation-toolkit/v0.1.0
+git push origin conversation-toolkit/v0.1.0
+gh release create conversation-toolkit/v0.1.0 --title "Conversation Toolkit 0.1.0" --notes-file <prepared-release-notes.md>
 ```
 
 尖括号是占位值。Release notes 应说明功能、兼容性、存储变动和已验证安装命令。可以附 tgz 供审查，但 Pi 官方已核实的来源格式是 Git/npm/folder，不要承诺直接安装 release tarball URL。
@@ -75,10 +75,10 @@ gh release create conversation-nav/v0.1.0 --title "Conversation Navigator 0.1.0"
 npm 成功发布后：
 
 ```sh
-pi-roam plugin install npm:@wc57242263/pi-roam-conversation-nav@0.1.0
+pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit@0.1.0
 ```
 
-不固定版本则用 `npm:@wc57242263/pi-roam-conversation-nav`；以后检查并更新来源。参见 [安装文档](installation.md)。已有同名 folder/Git 来源时，先迁移，不能重复安装。
+不固定版本则用 `npm:@wc57242263/pi-roam-conversation-toolkit`；以后检查并更新来源。参见 [安装文档](installation.md)。已有同名 folder/Git 来源时，先迁移，不能重复安装。
 
 ## 以后做自动发布
 
