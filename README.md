@@ -1,8 +1,8 @@
 # Pi Roam Plugins
 
-Wuchao 的 Pi Roam 插件仓库。采用 npm workspaces 管理多个独立插件：代码集中维护，插件身份、版本和 npm 包独立。
+Pi Roam 原生插件集合。采用 npm workspaces 管理多个独立插件：代码集中维护，插件身份、版本和 npm 包独立。
 
-> 当前已提供源码，**尚未发布 npm 包**。当前插件的 Pi Roam 身份是 `wuchao.conversation-nav`，不要因为仓库或 npm 名称变化而修改这个身份。
+> 当前已提供源码，**尚未发布 npm 包**。不要因为仓库或 npm 名称变化而修改既有插件身份。
 
 ## 插件
 

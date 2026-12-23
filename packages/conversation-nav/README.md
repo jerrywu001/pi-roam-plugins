@@ -1,6 +1,6 @@
 # Conversation Navigator
 
-为 Pi Roam 提供会话刻度导航、搜索、书签、输入框快捷键和本地桌面背景。插件身份：`wuchao.conversation-nav`。
+为 Pi Roam 提供会话刻度导航、搜索、书签、输入框快捷键和本地桌面背景。
 
 ## 安装状态
 
