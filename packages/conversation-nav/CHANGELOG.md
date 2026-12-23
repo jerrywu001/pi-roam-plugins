@@ -1,8 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+- Make in-app source installation the primary path; explain the optional CLI prerequisite and command-not-found recovery.
+
 ## [0.1.0]
 
-Initial public source preview of Conversation Toolkit. The npm package has not yet been published.
+Initial npm release of Conversation Toolkit, published as @wc57242263/pi-roam-conversation-toolkit.
 
 - Rename the display title and npm package to Conversation Toolkit while preserving the existing plugin ID and storage keys.
 - Add local timeline navigation, exact message placement, previews, autocomplete search and bookmarks.

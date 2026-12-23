@@ -1,6 +1,6 @@
 # 独立插件发布流程
 
-公开 GitHub 仓库、生成源码包和发布 npm 是三件事。本仓库当前公开源码，但没有 npm 发布凭据，也没有声称 npm 包已经可安装。
+公开 GitHub 仓库、生成源码包和发布 npm 是三件事。会话工具箱 `@wc57242263/pi-roam-conversation-toolkit@0.1.0` 已发布，GitHub Actions 仍不自动发布 npm。下面用于说明后续版本的发布步骤。
 
 ## 1. 发布前检查
 
@@ -72,7 +72,7 @@ gh release create conversation-toolkit/v0.1.0 --title "Conversation Toolkit 0.1.
 
 ## 5. 用户安装与更新
 
-npm 成功发布后：
+优先在 Pi 的 Plugins → Add plugin 中填写 `npm:@wc57242263/pi-roam-conversation-toolkit`。只有终端已能识别 `pi-roam` 命令时，才使用下面的 CLI 等价命令：
 
 ```sh
 pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit@0.1.0
@@ -83,3 +83,5 @@ pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit@0.1.0
 ## 以后做自动发布
 
 优先使用 npm Trusted Publishing / GitHub OIDC，而不是长期 npm token。需要包所有者在 npm 配置可信仓库、工作流及环境；完成首发与权限配置前，不接入“推 tag 就发布”的自动化。
+
+已发布 tarball 不可覆盖。GitHub README 的后续修正不会自动改写 npm 已发布的 0.1.0 包内文档；随下一版本一并发布这些文档更新。

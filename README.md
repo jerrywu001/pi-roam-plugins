@@ -2,47 +2,54 @@
 
 Pi Roam 原生插件集合，采用 npm workspaces 集中维护，每个插件有独立版本和 npm 包。当前提供 **会话工具箱 · Conversation Toolkit**：导航、搜索、书签、输入框增强及图片 / 视频背景。
 
-## 安装：Git / npm 两种方式
+## 安装：npm / Git 两种方式
 
-先启动 Pi Roam。在 **Plugins（插件）→ Add plugin（添加插件）** 中填入对应来源，也可以使用下面的终端命令。
+**推荐在 Pi Roam 软件内操作，不需要打开终端，也不要求系统有 `pi-roam` 命令。**
 
-### 方法一：Git 安装（现在可用）
+1. 启动 Pi Roam，打开 **Plugins（插件）** 页面。
+2. 点击 **Add plugin（添加插件）**。
+3. 选择下面一种来源，把完整字符串粘贴到来源输入框，检查预览后确认安装。
 
-来源：
+### 方法一：npm 单插件安装（推荐，已发布）
 
-```text
-git:github.com/jerrywu001/pi-roam-plugins@main
-```
-
-终端安装：
-
-```sh
-pi-roam plugin install git:github.com/jerrywu001/pi-roam-plugins@main
-```
-
-Git 来源会发现仓库中的整个插件集合，适合体验最新代码；可在 Plugins 页面分别开关插件。`main` 会继续更新，稳定使用可固定到经过验证的完整 commit 或已存在的 tag。
-
-### 方法二：npm 单插件安装（首发后可用）
-
-**当前新包尚未发布到 npm，首发成功后再使用此方式；如返回 404，请先用 Git。**
-
-来源：
+填入：
 
 ```text
 npm:@wc57242263/pi-roam-conversation-toolkit
 ```
 
-终端安装：
+已发布版本 **0.1.0**：[查看 npm 包](https://www.npmjs.com/package/@wc57242263/pi-roam-conversation-toolkit)。此方式只安装会话工具箱，不安装整个集合。
 
-```sh
-pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit
+### 方法二：Git 安装最新源码
+
+填入：
+
+```text
+git:github.com/jerrywu001/pi-roam-plugins@main
 ```
 
-npm 来源只安装会话工具箱，不安装整个集合。精确版本固定、检查更新与来源迁移见 [安装文档](https://github.com/jerrywu001/pi-roam-plugins/blob/main/docs/installation.md)。
+Git 来源会发现仓库中的整个插件集合，适合体验最新代码；可在 Plugins 页面分别开关插件。`main` 会继续更新，稳定使用可固定到经过验证的完整 commit 或已存在的 tag。
 
-> **已有本地、Git 或旧 npm 来源时，先移除旧来源，再添加新来源，不要重复安装同一个插件。** 保留旧源码目录，不要清除 Pi 数据库或浏览器站点数据。此次更名保留内部身份和存储键，不主动迁移或清空设置、书签与背景。
+> **已有本地、Git 或旧 npm 来源时，先移除旧来源，再添加新来源，不要重复安装同一个插件。** 保留旧源码目录，不要清除 Pi 数据库或浏览器站点数据。更名保留内部身份和存储键，不主动迁移或清空设置、书签与背景。
 
-插件服务端是可信代码，具备宿主机器权限，不是沙箱；安装前请检查来源与权限提示。
+<details>
+<summary>可选：已经配置 Pi Roam CLI 的终端用户</summary>
+
+只有终端已经能识别 `pi-roam` 命令时，才使用下面的等价命令：
+
+```sh
+# npm：只安装会话工具箱
+pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit
+
+# 或 Git：安装仓库中的插件集合
+pi-roam plugin install git:github.com/jerrywu001/pi-roam-plugins@main
+```
+
+如果出现 `zsh: command not found: pi-roam`，只是终端没有找到 CLI，不表示插件损坏。请直接使用上面的软件内添加来源步骤，无需为了安装插件额外安装另一份 Pi Roam。
+
+</details>
+
+精确版本固定、检查更新与来源迁移见 [安装文档](https://github.com/jerrywu001/pi-roam-plugins/blob/main/docs/installation.md)。插件服务端是可信代码，具备宿主机器权限，不是沙箱；安装前请检查来源与权限提示。
 
 ## 先找到设置入口
 
