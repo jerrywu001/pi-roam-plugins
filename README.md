@@ -15,9 +15,9 @@ Use **Conversation Toolkit** to find the key answers in long conversations. Need
 
 ## Demo
 
-[![Conversation Toolkit with an aurora video background](docs/media/conversation-toolkit-en.webp)](docs/media/conversation-toolkit-en.mp4)
+https://github.com/user-attachments/assets/00dcda48-da17-434f-8ac5-fd1279c5af39
 
-[Watch the English demo](docs/media/conversation-toolkit-en.mp4) (53 seconds, no sound): search, timeline previews, bookmarks, draft stash and a video background.
+(53 seconds, no sound): search, timeline previews, bookmarks, draft stash and a video background.
 
 ## Installation
 
