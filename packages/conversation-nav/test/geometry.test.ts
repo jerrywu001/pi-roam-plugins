@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { entryScrollTarget, placePreview, RAIL_GUTTER, railPadding } from "../geometry.ts";
+import {
+	entryScrollTarget,
+	placePreview,
+	previewWidth,
+	RAIL_GUTTER,
+	RAIL_WIDTH,
+	railLeft,
+	railPadding,
+} from "../geometry.ts";
 
 test("a clicked visible entry is still explicitly centered by its own geometry", () => {
 	const viewport = { left: 0, right: 800, top: 0, bottom: 600 };
@@ -51,3 +59,32 @@ test("preview only shifts away from the tick center to avoid viewport clipping",
 		852,
 	);
 });
+
+test("rail stays inside the selected edge of the scrollable client area", () => {
+	assert.equal(railLeft(200, 785, true), 941);
+	assert.equal(railLeft(200, 785, false), 208);
+	assert.equal(railPadding(976, 985, 12, true), 39);
+	assert.equal(railPadding(900, 985, 12, true), 12);
+});
+test("right rail previews open inward even with space outside, flipping when necessary", () => {
+	const viewport = { width: 1400, height: 800 };
+	const anchor = { left: 700, right: 736, top: 200, bottom: 220 };
+	assert.equal(placePreview(anchor, 400, 100, viewport, true).left, 292);
+	assert.equal(placePreview(anchor, 400, 100, viewport, false).left, 744);
+	assert.equal(placePreview({ ...anchor, left: 100, right: 136 }, 400, 100, viewport, true).left, 144);
+});
+
+for (const { start, width, onRight } of [
+	{ start: 374, width: 426, onRight: false },
+	{ start: 0, width: 448, onRight: true },
+]) {
+	test(`preview stays inside the split pane and leaves the ${onRight ? "right" : "left"} tick clickable`, () => {
+		const left = railLeft(start, width, onRight);
+		const anchor = { left, right: left + RAIL_WIDTH, top: 200, bottom: 220 };
+		const size = previewWidth(width);
+		const card = placePreview(anchor, size, 120, { width: 800, height: 600 }, onRight);
+		assert.ok(size > 300);
+		assert.ok(card.left >= start && card.left + size <= start + width);
+		assert.ok(onRight ? card.left + size < anchor.left : card.left > anchor.right);
+	});
+}

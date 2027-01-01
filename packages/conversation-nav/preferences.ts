@@ -32,3 +32,8 @@ export const PromptHistoryPreference = conversationNavPlugin.preference<boolean>
 	schema: bool(),
 	default: true,
 });
+export const RailOnRightPreference = conversationNavPlugin.preference<boolean>("rail-on-right", {
+	version: 1,
+	schema: bool(),
+	default: false,
+});

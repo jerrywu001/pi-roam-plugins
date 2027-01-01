@@ -56,7 +56,7 @@ pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit
 
 ![Coding 侧栏中的会话工具箱设置](https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/screenshots/settings-entry.webp)
 
-在会话里，把鼠标移到左侧刻度上，点放大镜上方出现的齿轮。其他应用里，打开账户设置，在「你的偏好设置」中选「会话工具箱」。
+在会话里，把鼠标移到刻度上，点放大镜上方出现的齿轮。其他应用里，打开账户设置，在「你的偏好设置」中选「会话工具箱」。
 
 - **常规**：调整刻度数量、开关历史提问、修改快捷键。
 - **背景**：上传图片或 MP4、设置透明度和模糊。仅桌面端显示。
@@ -70,7 +70,9 @@ pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit
 
 ## 刻度导航
 
-记得大概在哪一轮？把鼠标移到阅读区左侧的刻度上，先看提问、时间和回复摘要，找到后点击跳转。键盘聚焦刻度也能预览。目标消息会亮起蓝色底色约 2 秒，长消息从开头显示。
+在「常规 → 导航窗口 → 导航位置」中选择左侧或右侧（默认左侧）。更改会立即保存。
+
+记得大概在哪一轮？把鼠标移到阅读区旁的刻度上，先看提问、时间和回复摘要，找到后点击跳转。键盘聚焦刻度也能预览。目标消息会亮起蓝色底色约 2 秒，长消息从开头显示。
 
 ![悬停左侧刻度，预览对应轮次](https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/screenshots/navigation.webp)
 

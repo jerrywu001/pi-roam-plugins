@@ -6,12 +6,18 @@ import { useDesktopBackground } from "./background-device.ts";
 import { BackgroundEditor } from "./background-editor.tsx";
 import { messages } from "./messages.ts";
 import styles from "./navigator.module.css";
-import { DEFAULT_SETTINGS, NavigationPreference, PromptHistoryPreference } from "./preferences.ts";
+import {
+	DEFAULT_SETTINGS,
+	NavigationPreference,
+	PromptHistoryPreference,
+	RailOnRightPreference,
+} from "./preferences.ts";
 import { ShortcutSettings } from "./shortcut-settings.tsx";
 
 function GeneralSettings() {
 	const { t } = useMessages(messages);
 	const [settings, setSettings] = usePreference(NavigationPreference);
+	const [onRight, setOnRight] = usePreference(RailOnRightPreference);
 	const [recall, setRecall] = usePreference(PromptHistoryPreference);
 	const [minimum, setMinimum] = useState(String(settings.minimum));
 	const [maximum, setMaximum] = useState(String(settings.maximum));
@@ -63,6 +69,22 @@ function GeneralSettings() {
 
 			<h3>{t("windowTitle")}</h3>
 			<p>{t("windowDescription")}</p>
+			<div className={styles.positionSetting}>
+				<label htmlFor={`${id}-position`}>{t("railPosition")}</label>
+				<select
+					className={styles.railPosition}
+					id={`${id}-position`}
+					disabled={action.pending}
+					value={onRight ? "right" : "left"}
+					onChange={(e) => {
+						const value = e.target.value === "right";
+						void action.run((ctx) => setOnRight(value, ctx));
+					}}
+				>
+					<option value="left">{t("railLeft")}</option>
+					<option value="right">{t("railRight")}</option>
+				</select>
+			</div>
 			<div className={styles.settingsFields}>
 				<label htmlFor={`${id}-min`}>
 					<span>{t("minimum")}</span>
@@ -108,7 +130,10 @@ function GeneralSettings() {
 				<button
 					type="button"
 					className={styles.resetButton}
+					disabled={action.pending}
 					onClick={() => {
+						if (onRight) void action.run((ctx) => setOnRight(false, ctx));
+						setInvalid(false);
 						setMinimum(String(DEFAULT_SETTINGS.minimum));
 						setMaximum(String(DEFAULT_SETTINGS.maximum));
 						setSaved(false);

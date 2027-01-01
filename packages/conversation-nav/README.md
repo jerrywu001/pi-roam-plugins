@@ -56,7 +56,7 @@ Already installed the Git version? Update it directly on the **Plugins** page; t
 
 ![Conversation Toolkit settings in the Coding sidebar](https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/en/screenshots/settings-entry.webp)
 
-In a conversation, hover over the timeline on the left and click the gear that appears above the magnifier. In other apps, open account settings and choose Conversation Toolkit under **Your preferences**.
+In a conversation, hover over the timeline and click the gear that appears above the magnifier. In other apps, open account settings and choose Conversation Toolkit under **Your preferences**.
 
 - **General**: adjust the timeline node count, toggle prompt history and change shortcuts.
 - **Background**: upload an image or MP4, set opacity and blur. Shown on desktop only.
@@ -70,7 +70,9 @@ In a conversation, hover over the timeline on the left and click the gear that a
 
 ## Timeline navigation
 
-Remember roughly which turn it was? Hover over the timeline on the left side of the reading area to preview the prompt, time and reply summary, then click to jump. Keyboard focus on the timeline also previews. The target message flashes with a blue background for about 2 seconds; long messages are shown from their beginning.
+Choose **General → Navigation window → Navigation position → Left or Right** (default: Left). The change is saved immediately.
+
+Remember roughly which turn it was? Hover over the timeline beside the conversation to preview the prompt, time and reply summary, then click to jump. Keyboard focus on the timeline also previews. The target message flashes with a blue background for about 2 seconds; long messages are shown from their beginning.
 
 ![Hover over the timeline on the left to preview a turn](https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/en/screenshots/navigation.webp)
 

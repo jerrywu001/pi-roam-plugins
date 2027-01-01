@@ -163,11 +163,17 @@
 	border-radius: 1px;
 	background: var(--cn-mark);
 }
+.rail[data-right] .tick span {
+	transform-origin: right center;
+}
+.rail[data-right] .tick[data-saved]::after {
+	right: auto;
+	left: 0;
+}
 .preview {
 	position: fixed;
 	z-index: 40;
-	left: calc(var(--nav-left) + 56px);
-	width: min(400px, calc(100vw - var(--nav-left) - 64px));
+	box-sizing: border-box;
 	padding: 16px 20px 20px;
 	border: 1px solid var(--cn-line);
 	border-radius: 16px;
@@ -697,6 +703,21 @@
 }
 .resetButton:hover {
 	color: var(--cn-text);
+}
+.positionSetting {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 12px 0;
+}
+.railPosition {
+	font: inherit;
+	color: var(--cn-text);
+	background: var(--cn-raised);
+	border: 1px solid var(--cn-line);
+	border-radius: 6px;
+	padding: 6px 10px;
 }
 .historySetting {
 	display: flex;

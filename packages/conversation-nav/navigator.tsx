@@ -15,7 +15,7 @@ import {
 	useState,
 } from "react";
 import { useDestinationFlash } from "./destination.ts";
-import { placePreview, RAIL_INSET, railPadding } from "./geometry.ts";
+import { placePreview, previewWidth, railLeft, railPadding } from "./geometry.ts";
 import { HelpPanel } from "./help-panel.tsx";
 import { useHistory } from "./history.ts";
 import { Icon } from "./icons.tsx";
@@ -24,7 +24,7 @@ import { displayChord, matchesChord } from "./keybindings.ts";
 import { messages as texts } from "./messages.ts";
 import { complete, search, suggest, type Turn, termsOf, turnIndexAt, windowCapacity, windowTurns } from "./model.ts";
 import styles from "./navigator.module.css";
-import { EditingBindingsPreference, NavigationPreference } from "./preferences.ts";
+import { EditingBindingsPreference, NavigationPreference, RailOnRightPreference } from "./preferences.ts";
 import { requestPageReload } from "./reload-page.ts";
 import { rememberSearch, useSearchHistory } from "./search-history.ts";
 import { SearchHistoryPanel } from "./search-history-panel.tsx";
@@ -61,6 +61,7 @@ export function Navigator({ session, conversation, root }: Props) {
 	const [scroller, setScroller] = useState<HTMLElement | null>(null);
 	const [position, setPosition] = useState({ left: 0, top: 0, height: 0, width: 0 });
 	const gutter = useRef<{
+		onRight?: boolean;
 		width: number;
 		content: HTMLElement | null;
 		columns: HTMLElement[];
@@ -72,6 +73,7 @@ export function Navigator({ session, conversation, root }: Props) {
 	const pointerInRail = useRef(false);
 	const flash = useDestinationFlash(root);
 	const [viewport, setViewport] = useState<{ first: number; last: number }>();
+	const [onRight] = usePreference(RailOnRightPreference);
 	const [configuration] = usePreference(NavigationPreference);
 	const [bindings] = usePreference(EditingBindingsPreference);
 	const [dialogPlacement, setDialogPlacement] = useState({ left: 0, top: 0 });
@@ -118,11 +120,14 @@ export function Navigator({ session, conversation, root }: Props) {
 		const measure = () => {
 			frame = 0;
 			const r = scroller.getBoundingClientRect();
+			const left = r.left + scroller.clientLeft;
+			const width = scroller.clientWidth;
 			const content = scroller.querySelector<HTMLElement>("[data-selectable]");
 			const columns = conversationColumns(scroller, content);
 			const layout = gutter.current;
 			const sameLayout =
-				layout.width === r.width &&
+				layout.onRight === onRight &&
+				layout.width === width &&
 				layout.content === content &&
 				layout.columns.length === columns.length &&
 				layout.columns.every((column, index) => column === columns[index]);
@@ -130,8 +135,15 @@ export function Navigator({ session, conversation, root }: Props) {
 				restoreColumnPadding(layout.applied);
 				layout.applied = [];
 				if (content) {
-					const basePadding = Number.parseFloat(getComputedStyle(content).paddingLeft) || 0;
-					const padding = railPadding(content.getBoundingClientRect().left, r.left, basePadding);
+					const basePadding =
+						Number.parseFloat(getComputedStyle(content)[onRight ? "paddingRight" : "paddingLeft"]) || 0;
+					const bounds = content.getBoundingClientRect();
+					const padding = railPadding(
+						onRight ? bounds.right : bounds.left,
+						onRight ? left + width : left,
+						basePadding,
+						onRight,
+					);
 					if (padding > basePadding) {
 						const value = `${padding}px`;
 						for (const column of columns) {
@@ -141,12 +153,13 @@ export function Navigator({ session, conversation, root }: Props) {
 						}
 					}
 				}
-				layout.width = r.width;
+				layout.onRight = onRight;
+				layout.width = width;
 				layout.content = content;
 				layout.columns = columns;
 			}
 			setPosition((old) => {
-				const next = { left: r.left, top: Math.max(8, r.top), height: r.height, width: r.width };
+				const next = { left, top: Math.max(8, r.top), height: r.height, width };
 				return Object.keys(next).every((k) => next[k as keyof typeof next] === old[k as keyof typeof old])
 					? old
 					: next;
@@ -193,7 +206,7 @@ export function Navigator({ session, conversation, root }: Props) {
 			window.removeEventListener("scroll", queue, true);
 			cancelAnimationFrame(frame);
 		};
-	}, [scroller, root, history.turns]);
+	}, [scroller, root, history.turns, onRight]);
 
 	useEffect(() => {
 		const shortcut = (e: KeyboardEvent) => {
@@ -334,11 +347,17 @@ export function Navigator({ session, conversation, root }: Props) {
 				return;
 			}
 			const box = card.getBoundingClientRect();
-			const next = placePreview(anchor.getBoundingClientRect(), box.width, box.height, {
-				width: window.innerWidth,
-				height: window.visualViewport?.height ?? window.innerHeight,
-				top: window.visualViewport?.offsetTop ?? 0,
-			});
+			const next = placePreview(
+				anchor.getBoundingClientRect(),
+				box.width,
+				box.height,
+				{
+					width: window.innerWidth,
+					height: window.visualViewport?.height ?? window.innerHeight,
+					top: window.visualViewport?.offsetTop ?? 0,
+				},
+				onRight,
+			);
 			setPreviewPlacement((old) => (old.top === next.top && old.left === next.left ? old : next));
 		};
 		const observer = new ResizeObserver(place);
@@ -351,7 +370,7 @@ export function Navigator({ session, conversation, root }: Props) {
 			observer.disconnect();
 			window.removeEventListener("resize", place);
 		};
-	}, [preview, open, position, windowed, root]);
+	}, [preview, open, position, windowed, root, onRight]);
 	// Links retain Coding's native reveal behavior, including entries not mounted in its window.
 	function entryLink(entry: number, children: (href: string) => ReactNode) {
 		return (
@@ -390,9 +409,10 @@ export function Navigator({ session, conversation, root }: Props) {
 		position.width > 0 &&
 		position.height > 160 &&
 		root.getClientRects().length > 0;
+	const cardWidth = previewWidth(position.width);
 	const style = {
-		"--nav-left": `${position.left + RAIL_INSET}px`,
-		"--reload-left": `${position.left + position.width - 44}px`,
+		"--nav-left": `${railLeft(position.left, position.width, onRight)}px`,
+		"--reload-left": `${position.left + (onRight ? 12 : position.width - 44)}px`,
 		"--reload-top": `${position.top + 10}px`,
 		"--nav-top": `${position.top + position.height / 2}px`,
 		"--nav-height": `${Math.min(560, position.height - 48)}px`,
@@ -418,6 +438,7 @@ export function Navigator({ session, conversation, root }: Props) {
 			</button>
 			<nav
 				className={styles.rail}
+				data-right={onRight || undefined}
 				aria-label={t("navigation")}
 				onPointerEnter={() => {
 					pointerInRail.current = true;
@@ -511,11 +532,11 @@ export function Navigator({ session, conversation, root }: Props) {
 					<Icon name="settings" />
 				</button>
 			</nav>
-			{preview && !open && (
+			{preview && !open && cardWidth >= 48 && (
 				<section
 					ref={previewElement}
 					className={styles.preview}
-					style={previewPlacement}
+					style={{ ...previewPlacement, width: cardWidth }}
 					onPointerEnter={() => clearTimeout(previewTimer.current)}
 					onPointerLeave={hidePreview}
 					aria-label={t("preview")}

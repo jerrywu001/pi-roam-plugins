@@ -51,6 +51,9 @@ export const messages = conversationNavPlugin.messages({
 		historyToggle: "↑ / ↓ prompt history",
 		historyToggleHint:
 			"On by default. Press ↑ in an empty composer to recall a prompt. In multiline text, arrows navigate history only at the first or last line.",
+		railPosition: "Navigation position",
+		railLeft: "Left",
+		railRight: "Right",
 		windowTitle: "Navigation window",
 		windowDescription:
 			"Show turns near your reading position. Nodes move with the viewport instead of squeezing the whole conversation into the rail.",
@@ -148,6 +151,9 @@ export const messages = conversationNavPlugin.messages({
 		exitHistoryLabel: "退出历史提示词，恢复草稿",
 		historyToggle: "↑ / ↓ 调用历史提示词",
 		historyToggleHint: "默认开启。空输入框按 ↑ 调出最近提问；多行编辑时只在首尾行切换历史",
+		railPosition: "导航位置",
+		railLeft: "左侧",
+		railRight: "右侧",
 		windowTitle: "导航窗口",
 		windowDescription: "只显示阅读位置附近的轮次。向上、向下滚动时，节点随窗口更新，不再把整段会话挤在一起。",
 		minimum: "最少节点",
@@ -248,6 +254,9 @@ export const messages = conversationNavPlugin.messages({
 		historyToggle: "↑ / ↓ Eingabeverlauf",
 		historyToggleHint:
 			"Standardmäßig aktiv. ↑ ruft im leeren Eingabefeld frühere Eingaben auf. In mehrzeiligem Text wechseln Pfeile den Verlauf nur in der ersten oder letzten Zeile.",
+		railPosition: "Navigationsposition",
+		railLeft: "Links",
+		railRight: "Rechts",
 		windowTitle: "Navigationsfenster",
 		windowDescription:
 			"Zeigt Beiträge nahe der Leseposition. Beim Scrollen wandern die Knoten mit, statt das ganze Gespräch in die Leiste zu quetschen.",
